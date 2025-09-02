@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Data Diri</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #e8dff5, #ada7ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: black;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 600px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b39eb5;
+      border-radius: 8px;
+      box-sizing: border-box;
+      background-color: #f0fff0;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #b39eb5;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background-color: #b39eb5;
+      color: black;
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-size: 16px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #b39eb5;
+      color: white;
+    }
+
+    #hasil {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: rgba(179, 158, 181, 0.6);
+      border-radius: 10px;
+      display: none;
+    }
+
+    #hasil h3 {
+      margin-top: 0;
+    }
+
+    #hasil p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Data Diri</h2>
+    <form id="formSaya">
+      <div class="form-group">
+        <label for="nama">Nama Lengkap:</label>
+        <input type="text" id="nama" name="nama" placeholder="*Erida Christina Pangaribuan" required>
+      </div>
+
+      <div class="form-group">
+        <label for="tempat_tanggal_lahir">Tempat & Tanggal Lahir:</label>
+        <input type="text" id="tempat_tanggal_lahir" name="tempat_tanggal_lahir" placeholder="*Jakarta, 18 September 2007" required>
+      </div>
+
+      <div class="form-group">
+        <label for="umur">Umur:</label>
+        <input type="number" id="umur" name="umur" placeholder="*18 Tahun" min="1" max="70" required> Tahun
+      </div>
+
+      <div class="form-group">
+        <label for="alamat">Alamat:</label>
+        <textarea id="alamat" name="alamat" placeholder="*Kp. Malaka 3 hb" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="*pangaribuanerida8@gmail.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="nik">NIK:</label>
+        <input type="text" id="nik" name="nik" placeholder="*16 digit" minlength="16" maxlength="16" required>
+      </div>
+
+      <div class="form-group">
+        <label for="Hobi">Hobi:</label>
+        <input type="text" id="Hobi" name="Hobi" placeholder="*Memasak" minlength="Memasak" maxlength="Memasak" required>
+      </div>
+
+ <div class="form-group">
+        <label for="Warna favorit>Warna favorit:</label>
+        <input type="text" id="Warna favorit" name="Warna favorit" placeholder="*Hitam" minlength="Hitam" maxlength="Hitam" required>
+      </div>
+      
+<div>
+        <button type="submit">Kirim</button>
+      </div>
+    </form>
+
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    var yakin = confirm("Apakah Kamu Yakin Ingin Membuka Form di Page Ini?");
+    if (yakin) {
+      alert('Selamat Membuat Form Sendiri');
+    } else {
+      window.location = "https://www.detik.com"
+    }
+    
+    const form = document.getElementById("formSaya");
+    const hasilDiv = document.getElementById("hasil");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      
+      const nama = document.getElementById("nama").value;
+      const ttl = document.getElementById("tempat_tanggal_lahir").value;
+      const umur = document.getElementById("umur").value;
+      const alamat = document.getElementById("alamat").value;
+      const email = document.getElementById("email").value;
+      const nik = document.getElementById("nik").value;
+      
+      hasilDiv.innerHTML = `
+        <h3>Data Telah di Isi :</h3>
+        <p><b>Nama Lengkap:</b> ${nama}</p>
+        <p><b>Tempat & Tanggal Lahir:</b> ${ttl}</p>
+        <p><b>Umur:</b> ${umur} Tahun</p>
+        <p><b>Alamat:</b> ${alamat}</p>
+        <p><b>Email:</b> ${email}</p>
+        <p><b>NIK:</b> ${nik}</p>
+      `;
+
+      hasilDiv.style.display = "block";
+    });
+  </script>
+</body>
+</html>ss
